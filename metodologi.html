@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metodologi dan Keterbatasan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="pill"><a href="index.html#cerita">Cerita</a><a href="index.html#jelajah">Jelajah</a><a href="index.html#risiko">Risiko</a><a href="index.html#data">Data</a><a class="on" href="metodologi.html">Metodologi</a></nav>
+<main class="doc">
+<h1>Metodologi dan Keterbatasan</h1>
+<h2>Sumber data</h2>
+<p>Dataset berisi 192 pengamatan harian lahan gambut Sabangau, Kalimantan Tengah, yang dibagikan dosen dalam format CSV: suhu permukaan, muka air tanah, kelembapan tanah, dan curah hujan. Data tidak memuat tanggal, sehingga waktu dinyatakan sebagai hari ke-1 sampai ke-192. Ada kekosongan alami pada hari 114–116 (air, kelembapan, hujan) dan hari 145 (suhu). Tidak ada data yang dikarang.</p>
+<h2>Metode</h2>
+<p>Alur mengikuti tiga tahap paket peatfr dalam versi sederhana. Pertama, imputasi dengan interpolasi linier, spline kubik natural, dan rata-rata bergerak ±3 hari. Metode dengan RMSE terkecil dipilih untuk tiap variabel setelah 10% data diketahui disembunyikan secara acak (50 ulangan). Kedua, muka air tanah diproyeksikan 4 langkah dengan simple exponential smoothing (α = 0,8), dipilih karena pada uji mundur lebih akurat daripada regresi linier 7 titik. Ketiga, risiko dibagi menjadi empat kelas dengan aturan buatan sendiri berbasis ambang −0,4 m, kelembapan, dan hujan. Semua perhitungan berjalan di peramban.</p>
+<h2>Asumsi</h2>
+<p>Pengamatan berjarak satu hari. Nilai muka air negatif berarti di bawah permukaan tanah. Satuan curah hujan mengikuti data asli karena tidak dicantumkan. Pada hari proyeksi, kelembapan dianggap tetap dan tidak ada hujan.</p>
+<h2>Keterbatasan</h2>
+<p><strong>Aplikasi ini bukan alat peringatan resmi</strong> dan tidak boleh dipakai sebagai dasar tunggal keputusan penanganan kebakaran. Ambang −0,7 m, −1,0 m, kelembapan 45%, dan hujan 0,05 adalah pilihan penulis yang belum divalidasi dengan data kejadian kebakaran. Kelas ini bukan PFVI. Proyeksi exponential smoothing bersifat datar sehingga tidak menangkap hujan mendadak atau perubahan tren. Data berasal dari satu lokasi. Muka air yang datar di sekitar −1,04 m dan penurunan kelembapan pada hari 184–189 mungkin gangguan sensor. Uji imputasi menyembunyikan titik acak, sedangkan celah asli berurutan tiga hari, sehingga galat nyata bisa lebih besar.</p>
+<h2>Rujukan</h2>
+<ul>
+<li>Mahdiyasa dkk. (2025), <em>Ecological Informatics</em>. doi:10.1016/j.ecoinf.2025.103532</li>
+<li>Taufik dkk. (2022), <em>Agricultural and Forest Meteorology</em>.</li>
+<li>Paket peatfr: <a href="https://github.com/mellygsln/peatfr">github.com/mellygsln/peatfr</a> (dipelajari alurnya, kode tidak disalin).</li>
+<li>Syam’ani (2025), <em>Pemrosesan Citra Penginderaan Jauh Berbasis Python dan Google Earth Engine, Vol. 1</em>, ULM Press: Bab III.H (interpolasi dan prediksi), III.D (RMSE, MAPE, klasifikasi), II.E–F dan III.J (visualisasi).</li>
+<li>Peraturan Pemerintah No. 57 Tahun 2016 (batas muka air tanah 0,4 m).</li>
+</ul>
+<p class="note">Tidak memakai pustaka JavaScript pihak ketiga; huruf Bricolage Grotesque dan Figtree dari Google Fonts. Disusun dengan bantuan AI (Claude).</p>
+</main>
+<footer></footer>
+</body>
+</html>
