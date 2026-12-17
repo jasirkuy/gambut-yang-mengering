@@ -4,8 +4,8 @@ UAS Sistem Informasi Kehutanan · Muhammad Jasir Nashiruddin (H243600309) · TRP
 
 **Konsep (digit NIM 9):** Cerita Data (scrollytelling), narasi bergulir dari periode basah ke kering.
 
-- Aplikasi: _isi URL Vercel_
-- Repositori: _isi URL GitHub_
+- Aplikasi: https://gambut-yang-mengering.vercel.app
+- Repositori: https://github.com/jasirkuy/gambut-yang-mengering
 
 ## Cara menjalankan
 HTML, CSS, dan JavaScript murni, tanpa proses build.
